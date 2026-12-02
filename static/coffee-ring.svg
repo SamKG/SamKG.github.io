@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <!-- A cup ring is a band of dried coffee: nearly clear in the middle, darkest where it
+         dried last, which is the outer edge (and a fainter inner edge). -->
+    <radialGradient id="band" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="90">
+      <stop offset="0" stop-color="#8a5220" stop-opacity="0.03"/>
+      <stop offset="0.76" stop-color="#8a5220" stop-opacity="0.06"/>
+      <stop offset="0.82" stop-color="#6b3a10" stop-opacity="0.42"/>
+      <stop offset="0.86" stop-color="#8a5220" stop-opacity="0.22"/>
+      <stop offset="0.93" stop-color="#8a5220" stop-opacity="0.3"/>
+      <stop offset="0.968" stop-color="#5a2f0c" stop-opacity="0.85"/>
+      <stop offset="0.988" stop-color="#5a2f0c" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#5a2f0c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="drop">
+      <stop offset="0" stop-color="#8a5220" stop-opacity="0.16"/>
+      <stop offset="0.7" stop-color="#8a5220" stop-opacity="0.26"/>
+      <stop offset="0.92" stop-color="#5a2f0c" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#5a2f0c" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 1) a slow warp pulls the circle out of round and makes the band thicker and thinner;
+         2) a fine warp roughens the edges; 3) a blotchy mask leaves faint and missing stretches -->
+    <filter id="stain" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="11" result="slow"/>
+      <feDisplacementMap in="SourceGraphic" in2="slow" scale="26" xChannelSelector="R" yChannelSelector="G" result="bent"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="5" result="fine"/>
+      <feDisplacementMap in="bent" in2="fine" scale="4" xChannelSelector="G" yChannelSelector="R" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="23" result="blotch"/>
+      <feColorMatrix in="blotch" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -0.95" result="density"/>
+      <feComposite in="rough" in2="density" operator="in"/>
+    </filter>
+    <clipPath id="half"><rect x="0" y="0" width="150" height="240" transform="rotate(28 120 120)"/></clipPath>
+  </defs>
+  <g filter="url(#stain)">
+    <!-- the main ring, slightly oval -->
+    <circle cx="120" cy="120" r="90" fill="url(#band)" transform="rotate(-20 120 120) scale(1 0.93) translate(0 9)"/>
+    <!-- part of a second ring: the cup was set down again, a little to one side -->
+    <g clip-path="url(#half)" opacity="0.5">
+      <circle cx="120" cy="120" r="90" fill="url(#band)" transform="translate(11 -8) scale(0.985)"/>
+    </g>
+    <!-- a smear where it was dragged, and a dribble that pooled at the edge -->
+    <path d="M150 196c16-4 34-14 46-30 6 4 8 12 2 22-10 16-30 24-46 22-8-2-10-10-2-14z" fill="#8a5220" fill-opacity="0.13" stroke="#5a2f0c" stroke-opacity="0.3" stroke-width="1.2"/>
+    <ellipse cx="204" cy="150" rx="12" ry="8" fill="url(#drop)" transform="rotate(50 204 150)"/>
+    <circle cx="222" cy="186" r="5.5" fill="url(#drop)"/>
+    <circle cx="212" cy="206" r="3" fill="url(#drop)"/>
+    <circle cx="22" cy="58" r="3.6" fill="url(#drop)"/>
+    <circle cx="36" cy="40" r="1.8" fill="url(#drop)"/>
+  </g>
+</svg>
